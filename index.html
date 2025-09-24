@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniVerse</title>
+    <link rel="icon" type="image/x-icon" href="Images/logo1.png">
+    <link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet"  href="css/main.css">
+    <link rel="stylesheet" href="css/darkmode.css">
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/dummy.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+  <!-- 🔰 Logo -->
+  <div class="logo">
+    <img src="Images/logo1.png" alt="AniVerse logo" />
+    <h1>AniVerse</h1>
+  </div>
+
+  <!-- 🔎 Search -->
+  <div class="search-container-nav">
+  <input type="text" id="animeSearch" placeholder="Search anime..." autocomplete="off" />
+  <div id="suggestions" class="suggestions"></div>
+  <button id="searchBtn">Search</button>
+</div>
+
+
+  <!-- 📁 Navigation Links -->
+<!-- 📁 Navigation Links -->
+<nav class="nav-links">
+  <ul>
+    <li><a href="#" id="homeIcon">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#stats">Stats</a></li>
+    <li><a href="#" id="toggleWatchlist">Watchlist</a></li>
+
+    <li class="profile-dropdown">
+      <i class="fa-solid fa-user" id="profileIcon" title="Profile"></i>
+      <div class="profile-menu" id="profileMenu">
+        <div class="profile-item" id="loginOption">Login</div>
+        <div class="profile-item" id="signupOption">Sign Up</div>
+      </div>
+    </li>
+
+    <!-- 🌙 Theme Toggle -->
+    <li id="themeToggle" class="theme-toggle-nav">
+      <div class="sun-logo"><i class="fas fa-sun"></i></div>
+      <div class="moon-logo"><i class="fas fa-moon"></i></div>
+    </li>
+  </ul>
+</nav>
+</header>
+
+<!-- 🌀 Hero Section -->
+<section class="hero">
+  <div class="hero-text">
+    <h2 id="heroMainHeading">Track. Discover. Conquer Anime Universes.</h2>
+
+    <p>Find your favorite anime, track your watchlist, and get personalized recommendations.</p>
+    <a href="#explore" class="cta-button">Explore Now</a>
+  </div>
+
+  <div class="hero-carousel-pure">
+    <div class="carousel-container-pure">
+      <div class="carousel-wrapper-pure"></div>
+    </div>
+    <div class="carousel-arrows">
+      <button class="arrow left">&#10094;</button>
+      <div class="dot-pagination-pure"></div>
+      <button class="arrow right">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3rem 5rem;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.2)), url('../Images/new4.png');
+  background-size: cover;
+  background-position: center;
+  height: 630px;
+  overflow: hidden;
+}
+.hero-text {
+  flex: 1;
+  max-width: 550px;
+  padding-right: 2rem;
+}
+.hero-text h2 {
+  font-size: 65px;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+.cta-button {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.8rem;
+  background-color: #4B8CC8;
+  color: white;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+}
+.cta-button:hover {
+  background-color: #3a6fa3;
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-carousel-pure {
+  flex: 1;
+  max-width: 700px;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.carousel-container-pure {
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+  user-select: none;
+}
+.carousel-wrapper-pure {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: grab;
+}
+.card-pure {
+  width: 240px;
+  height: 400px;
+  border-radius: 16px;
+    background: linear-gradient(145deg, #f1f6fd, #f2f7ff);
+  position: absolute;
+  padding:7px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.8s ease, opacity 0.8s ease;
+  filter: blur(1px) brightness(0.95);
+  pointer-events: none;
+  user-select: none;
+}
+.card-pure img {
+  width: 100%;
+  height: 100%;
+  object-fit:contain;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.card-pure.center {
+  filter: none;
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+.card-pure.center:hover {
+  transform: translate(-50%, -50%) translateZ(200px) scale(1.05);
+}
+.card-tooltip-pure {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.card-tooltip-pure .bubble {
+  background:#fefefe;
+  color:#222;
+  border:1px solid #4B8CC8;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  white-space: nowrap;
+  position: relative;
+}
+.card-tooltip-pure .bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #3a6fa3;
+}
+.card-pure.center:hover .card-tooltip-pure {
+  opacity: 1;
+}
+
+.dot-pagination-pure {
+  display: flex;
+  gap: 8px;
+}
+.dot-pagination-pure span {
+  width: 10px;
+  height: 10px;
+  background: #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.dot-pagination-pure span.active {
+  background: #4B8CC8;
+}
+.carousel-arrows {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.carousel-arrows .arrow {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: #4B8CC8;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.carousel-arrows .arrow:hover {
+  transform: scale(1.2);
+}
+</style>
+
+<script>
+const data = [
+  { img: "characters/light.png", tooltip: "Justice is mine... but so is your watchlist on AniVerse." },
+  { img: "characters/L.png", tooltip: "Let’s deduce your next favorite anime. AniVerse never lies." },
+  { img: "characters/naruto-sasuke.png", tooltip: "Believe it! AniVerse is my ninja way to track anime!" },
+  { img: "characters/madara.png", tooltip: "Even Infinite Tsukuyomi can't recommend anime like AniVerse." },
+  { img: "characters/goku.png", tooltip: "Power up your watchlist! I found mine on AniVerse!" },
+  { img: "characters/vageta.png", tooltip: "Kakarot... even I admit AniVerse is elite." },
+  { img: "characters/ichigo.png", tooltip: "AniVerse cuts through the filler. Bankai your list!" },
+  { img: "characters/aizen.png", tooltip: "All part of my plan... including using AniVerse." },
+  { img: "characters/jjk.png", tooltip: "Jujutsu Society approved. AniVerse seals the deal." },
+  { img: "characters/sukuna.png", tooltip: "Even a curse can't resist tracking anime on AniVerse." },
+  { img: "characters/demon_slayer.png", tooltip: "Breath of the Web: AniVerse's First Form!" },
+  { img: "characters/muzan-demon.png", tooltip: "Why fear demons when AniVerse shows you the best of them?" },
+  { img: "characters/Lelouch.png", tooltip: "With the power of Geass, I command you to use AniVerse." },
+  { img: "characters/asta.png", tooltip: "No magic? No problem. AniVerse has the power!" },
+  { img: "characters/gon-killua.png", tooltip: "Friendship, adventure, and AniVerse — our trio is complete!" },
+  { img: "characters/chorollo.png", tooltip: "I steal powers... and AniVerse just stole my attention." },
+  { img: "characters/luffy-zoro.png", tooltip: "We’re sailing the Grand Line of anime. Join us on AniVerse!" },
+  { img: "characters/doflamingo.png", tooltip: "Even pirates need a break... AniVerse is the ultimate treasure!" },
+  { img: "characters/johan.png", tooltip: "The monster watches too. On AniVerse..." },
+  { img: "characters/thorfinn.png", tooltip:"I've shed blood and regrets... but AniVerse helps me find peace through anime." }
+];
+
+
+const wrapper = document.querySelector(".carousel-wrapper-pure");
+const dots = document.querySelector(".dot-pagination-pure");
+let current = 0;
+let cards = [];
+
+function render() {
+  wrapper.innerHTML = "";
+  cards = [];
+
+  data.forEach((item, i) => {
+    const div = document.createElement("div");
+    div.className = "card-pure";
+    div.innerHTML = `
+      <div class="card-tooltip-pure"><div class="bubble">${item.tooltip}</div></div>
+      <img src="${item.img}" alt="Image">
+    `;
+    wrapper.appendChild(div);
+    cards.push(div);
+  });
+
+  updateDots();
+  update();
+}
+
+function update() {
+  const total = cards.length;
+  cards.forEach((card, i) => {
+    const offset = ((i - current + total) % total);
+    let transform = "translate(-50%, -50%) scale(0.6)";
+    let z = 0;
+    let opacity = 0;
+    card.classList.remove("center");
+
+    if (offset === 0) {
+      transform = `translate(-50%, -50%) translateZ(200px)`;
+      z = 5;
+      opacity = 1;
+      card.classList.add("center");
+    } else if (offset === 1) {
+      transform = `translate(calc(-50% + 180px), -50%) rotateY(-20deg) scale(0.9)`;
+      z = 4;
+      opacity = 1;
+    } else if (offset === 2) {
+      transform = `translate(calc(-50% + 360px), -50%) rotateY(-30deg) scale(0.8)`;
+      z = 3;
+      opacity = 0.9;
+    } else if (offset === total - 1) {
+      transform = `translate(calc(-50% - 180px), -50%) rotateY(20deg) scale(0.9)`;
+      z = 4;
+      opacity = 1;
+    } else if (offset === total - 2) {
+      transform = `translate(calc(-50% - 360px), -50%) rotateY(30deg) scale(0.8)`;
+      z = 3;
+      opacity = 0.9;
+    }
+
+    card.style.transform = transform;
+    card.style.zIndex = z;
+    card.style.opacity = opacity;
+  });
+
+  updateDots();
+}
+
+function updateDots() {
+  dots.innerHTML = "";
+  const maxDots = 10;
+
+  for (let i = 0; i < maxDots; i++) {
+    const dot = document.createElement("span");
+
+    // Highlight active dot (based on current card position mod 10)
+    if (i === current % maxDots) dot.classList.add("active");
+
+    // When a dot is clicked, calculate the exact card index
+    dot.addEventListener("click", () => {
+      // Get which group of 10 we're in (0–9, 10–19, etc.)
+      const groupStart = Math.floor(current / maxDots) * maxDots;
+      current = groupStart + i;
+
+      // Clamp to last card if over total
+      if (current >= data.length) current = data.length - 1;
+
+      update();
+      resetInterval();
+    });
+
+    dots.appendChild(dot);
+  }
+}
+
+
+
+
+function next() {
+  current = (current + 1) % data.length;
+  update();
+}
+function prev() {
+  current = (current - 1 + data.length) % data.length;
+  update();
+}
+
+let interval;
+function resetInterval() {
+  clearInterval(interval);
+  interval = setInterval(next, 1800);
+}
+
+let startX = 0;
+let isDragging = false;
+
+wrapper.addEventListener("mousedown", (e) => {
+  startX = e.clientX;
+  isDragging = true;
+  wrapper.style.cursor = "grabbing";
+});
+wrapper.addEventListener("mouseup", (e) => {
+  if (!isDragging) return;
+  const delta = e.clientX - startX;
+  if (Math.abs(delta) > 50) {
+    if (delta < 0) next();
+    else prev();
+    resetInterval();
+  }
+  isDragging = false;
+  wrapper.style.cursor = "grab";
+});
+
+document.querySelector(".arrow.left").addEventListener("click", () => {
+  prev();
+  resetInterval();
+});
+document.querySelector(".arrow.right").addEventListener("click", () => {
+  next();
+  resetInterval();
+});
+
+render();
+resetInterval();
+</script>
+
+    
+
+<!-- 🎴 Anime Cards Grid -->
+ <section id ="explore" class="anime-carousel-wrapper">
+  <div id="animeCarousel" class="anime-carousel"></div>
+</section>
+<!-- Cards will be rendered here using JS -->
+
+
+ <!-- ✅ Optional Watchlist Grid -->
+<div id="animeGrid" style="display: none;"></div>
+
+<!-- 🪟 Anime Modal -->
+<div id="animeModal" class="anime-modal">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+    <img id="modalPoster" src="" alt="Anime Poster" />
+    <h3 id="modalTitle">Title</h3>
+    <p id="modalGenre">Genre</p>
+    <p id="modalRating">Rating: N/A</p>
+    <p id="modalEpisodes">Episodes: N/A</p>
+    <p id="modalRating"></p>
+<p id="modalEpisodes"></p>
+<div id="modalButtons"></div>
+
+  </div>
+</div>
+
+<!-- Watchlist Button -->
+<!-- <button id="toggleWatchlist" class="watchlist-toggle">Watchlist</button> -->
+
+<!-- Watchlist Panel -->
+<div id="watchlistPanel" class="watchlist-panel">
+<div class = "ww">
+    <h3>Your Watchlist</h3>
+  <button id="closeWatchlist" class="close-watchlist">&times;</button>
+  </div>
+  <div id="watchlistContent" class="watchlist-content"></div>
+</div>
+
+
+<section id="stats" class="stats-section">
+  <h2>Your Anime Stats</h2>
+
+  <div class="stats-grid">
+    <!-- Left Tray with 6 Stats -->
+    <div class="stats-tray">
+      <div class="stat-card">
+        <div class="icon"><i class="fa-solid fa-film"></i></div>
+        <div class="label">Animes Watched</div>
+        <div class="count" id="watchedCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon"><i class="fa-solid fa-tv"></i></div>
+        <div class="label">Episodes count</div>
+        <div class="count" id="episodecount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon"><i class="fa-solid fa-list-check"></i></div>
+        <div class="label">In watchlist</div>
+        <div class="count" id="watchlistCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="label">Genres Explored</div>
+        <div class="count" id="genreCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon"><i class="fa-solid fa-heart"></i></div>
+        <div class="label">Liked Animes</div>
+        <div class="count" id="likedCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="label">watchTime</div>
+        <div class="count" id="timecount">0</div>
+      </div>
+    </div>
+
+    <!-- Right Side: Chart Tray -->
+    <!-- Right Side: Chart Tray -->
+<div class="chart-tray">
+  <div class="chart-row">
+    <div class="chart-box">
+      <h3>What You Watch</h3>
+      <canvas id="animePieChart" style="width:100%; height:100%; max-height:240px;"></canvas>
+    </div>
+    <div class="chart-box">
+      <h3>Weekly Watch Stats</h3>
+      <canvas id="animeBarGraph" style="width:100%; height:100%; max-height:240px;"></canvas>
+    </div>
+  </div>
+  <div class="chart-row">
+    <div class="chart-box">
+      <div class="genrebadge"><i class="fa-solid fa-award"></i></div>
+      <h3>Genre Badge</h3>
+      <div id="genreBadge" class="genre-badge">Action</div>
+    </div>
+    <div class="chart-box">
+      <div class="activebadge"><i class="fa-solid fa-calendar-day"></i></div>
+      <h3>Most Active Day</h3>
+      <div id="activeDay" class="active-day">Sunday</div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- About section -->
+ <!-- 🙋 About Section -->
+<section id="about" class="about reveal">
+  <div class="about-header">
+    <p class="about-subtitle"> Your anime journey starts here...</p>
+    <h2> Why Choose AniVerse?</h2>
+    <p>Your personal anime universe – track shows, explore stats, and discover new titles tailored to your taste.</p>
+  </div>
+
+  <div class="about-cards">
+    
+    <div class="about-card up">
+      <i class="fas fa-bullseye"></i>
+      <h3>Personalized Tracking</h3>
+      <p>Track your watched anime, set goals, and never lose progress across your favorite titles.</p>
+    </div>
+    <div class="about-card down">
+      <i class="fas fa-list"></i>
+      <h3> Watchlist Magic</h3>
+      <p>Easily add, view, and manage your anime watchlist to stay on track and discover new shows.</p>
+    </div>
+    <div class="about-card up">
+      <i class="fas fa-image"></i>
+      <h3>Visual Experience</h3>
+      <p>Interactive cards with genre highlights, modals, and direct access to your watchlist and likes.</p>
+    </div>
+    <div class="about-card down">
+      <i class="fas fa-chart-pie"></i>
+      <h3>Anime Analytics</h3>
+      <p>Explore genre-based statistics and weekly activity to understand your viewing habits better.</p>
+    </div>
+    <div class="about-card up">
+      <i class="fas fa-heart"></i>
+      <h3>Favorites</h3>
+      <p>Build your ultimate favorite list of shows and keep them always accessible on your profile.</p>
+    </div>
+    <div class="about-card down">
+      <i class="fas fa-rocket"></i>
+      <h3>Seamless Experience</h3>
+      <p>Fast, responsive UI with smooth transitions, real-time stats, and instant feedback.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="testimonials" class="testimonials-section">
+  <h2>From the AniVerse Clan</h2>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <img src="Images/luffy.jpg"alt="Ayaka">
+      <h4>Luffy</h4>
+      <p>"“I found my nakama here!”"</p>
+    </div>
+    <div class="testimonial-card">
+      <img src="Images/minato.jpg"alt="Riku">
+      <h4>Minato</h4>
+      <p>Fast like my Rasengan...this site loads so smooth!”</p>
+    </div>
+    <div class="testimonial-card">
+      <img src="Images/chopper.jpg" alt="Miyuki">
+      <h4>Chopper</h4>
+      <p>"So cute... I mean, the UI. Not me!"</p>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- 🔐 Auth Modal -->
+<div id="authModal" class="auth-modal">
+  <div class="auth-container">
+    <span class="close-auth" id="closeAuth">&times;</span>
+    <h2 id="authTitle">Login</h2>
+
+    <input type="text" id="authUsername" placeholder="Username" required />
+    <input type="password" id="authPassword" placeholder="Password" required />
+
+    <button id="authActionBtn">Login</button>
+    <p class="auth-switch-text">
+    <span id="switchToSignup">Sign up</span>
+    </p>
+  </div>
+</div>
+
+<!-- 🔝 Scroll to Top Button -->
+<button id="scrollToTop" title="Back to Top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+    <!-- 📩 Footer -->
+  <footer>
+    <p>© 2025 AniVerse. Made with ❤️ for anime lovers.</p>
+  <div class="socials">
+    <div class="insta"><i class="fa-brands fa-instagram" id="InstaIcon" title="Instgram"></i></div>
+    <div class="twitter"><i class="fa-brands fa-twitter" id="TwitterIcon" title="Twitter"></i></div>
+    <div class="git"><i class="fa-brands fa-github" id="GithubIcon" title="GitHub"></i></div>
+   
+    </div>
+  </footer>
+
+  <script type="module" src="js/aboutsection.js"></script>
+  <script type="module" src="js/dark.js"></script>
+</body>
+</html>

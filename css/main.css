@@ -1,0 +1,2036 @@
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-color: #ffffff;
+  --text-color: #1e1e1e;
+  --accent-color: #4B8CC8;       /* Replaced red with blue */
+  --card-bg: #f9f9f9;
+  --border-color: #ebebeb;       /* Stroke color */
+  --dark-bg: #1e1e1e;
+  --dark-text: #ffffff;
+  --dark-card-bg: #2b2b2b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🌐 Global Container to Center & Constrain Width */
+
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* 🌐 Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 30px;
+  background-color: #f0f0f0;
+  border-bottom: 1px solid var(--border-color);
+  flex-wrap: wrap;
+  gap: 20px;
+  height: 80px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  height: 50px;
+}
+
+.logo h1 {
+  font-size: 33px;
+}
+
+/* 🔎 Search Bar */
+.search-container-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative; 
+ 
+}
+
+.search-container-nav input[type="text"] {
+    margin-left: 150px;
+    width:300px;
+  border: 1px solid #4B8CC8;
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  outline: none;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-container-nav input[type="text"]:focus {
+  border: 2px solid #4B8CC8; /* Keeps blue border */
+  box-shadow: 0 0 5px rgba(75, 140, 200, 0.5); /* Optional subtle glow */
+  outline: none;
+}
+
+.search-container-nav button {
+  padding: 8px 12px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left:20px;
+}
+
+.search-container-nav button:hover {
+transition: transform 0.3s ease, background 0.3s ease;
+  background: #3a6fa3;
+  transform: scale(1.1);
+
+}
+
+/* 📁 Nav Links */
+.nav-links {
+  margin-left: auto;
+}
+
+.nav-links ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  padding: 2px 9px 9px 9px;
+  border-radius: 5px;
+ 
+}
+
+.nav-links a:hover {
+     background-color: #4B8CC8;
+    color:white;
+    box-shadow: 0 0 5px  #3973aa;
+
+}
+
+#homeIcon {
+   text-decoration: none;
+  color: black;
+  font-weight: 500;
+  padding: 2px 9px 9px 9px;
+  border-radius: 5px;
+
+}
+#homeIcon:hover {
+   background-color: #4B8CC8;
+    color:white;
+    box-shadow: 0 0 5px  #3973aa;
+  
+}
+
+.profile-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+#profileIcon {
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.2s;
+}
+
+#profileIcon:hover {
+  color: #4B8CC8;
+  transform: scale(1.1);
+}
+
+.profile-menu {
+  position: absolute;
+  top: 36px;
+  right: -35px;
+  width: 85px; /* Fixed width, adjust if needed */
+  border: 1px solid #4B8CC8;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: none;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 0;
+  margin: 0;
+  z-index: 1000;
+}
+
+.profile-menu::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  right: calc(50% - 8px); /* Center the arrow */
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 12px solid #4B8CC8;
+}
+
+.profile-item {
+  padding: 10px 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #333;
+  border-bottom: 1px solid #ccc;
+  background-color: #ebebeb;
+  transition: background 0.2s ease, color 0.2s ease;
+  list-style: none; /* Remove default list styling for <li> */
+}
+
+.profile-item:last-child {
+  border-bottom: none;
+}
+
+.profile-item:hover {
+  background-color: #4B8CC8;
+  color: #fff;
+  cursor: pointer;
+}
+
+
+
+/* 🌑 Moon Switch Effect */
+/* 🌙 Theme toggle inside navbar */
+.theme-toggle-nav {
+  margin-left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.theme-toggle-nav:hover {
+ transform: scale(1.05);
+}
+
+/* Icons */
+.sun-logo, .moon-logo {
+  font-size: 1.4rem;
+  transition: all 0.6s ease;
+  position: absolute;
+}
+
+.sun-logo {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg);
+}
+
+.moon-logo {
+  opacity: 0;
+  transform: translateY(20%) rotate(60deg);
+}
+
+.animate-sun {
+  opacity: 0;
+  transform: translateY(20%) rotate(60deg);
+  color: #fff;
+}
+
+.animate-moon {
+  opacity: 1;
+  transform: translateY(0%) rotate(0deg);
+  color: #fff;
+}
+
+
+/* body.dark {
+  background-color: #0b0b0c;
+}
+ */
+
+
+/*----------------------------------------------------------------------------------------------*/
+
+/* 🌀 Hero Section */
+
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3rem;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.2)),
+    url('../Images/new4.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 630px;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.hero-text {
+  flex: 1;
+  max-width: 550px;
+}
+
+.hero-text h2 {
+  font-size: 64px;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.cta-button {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.8rem;
+  background-color: #4B8CC8;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.3s ease-in-out;
+}
+
+.cta-button:hover {
+  background-color:#3a6fa3;
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+
+
+/*----------------------------------------------------------------------------------------------*/
+
+/*js poster */
+/* ✅ Wrapper *
+/* 
+/* ✅ Infinite Scroll Animation for Cards */
+.anime-carousel {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.anime-carousel.scrolling {
+  animation: scroll-left 40s linear infinite;
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* .anime-carousel-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 1rem;
+  position: relative;
+} */
+.anime-carousel-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 1rem;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+
+
+/* 
+✅ Anime Card Styling  */
+.anime-card {
+  width: 200px;
+  flex: 0 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 0.5rem;
+  text-align: center;
+  scroll-snap-align: start;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2); /* prettier shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+
+}
+
+.anime-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content .watched-btn,
+.modal-content .watchlist-btn {
+  background-color: #4B8CC8;
+  color: #fff;
+  padding: 8px 12px;
+  margin: 8px 6px 0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.anime-card img {
+  width: 100%;
+  border-radius: 10px;
+  height: 280px;
+  object-fit: cover;
+}
+
+.anime-card h3, .anime-card p {
+  font-size: 14px;
+  margin: 0.5rem 0;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #333;
+}
+
+.card-buttons button {
+  background-color: #4B8CC8;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  margin: 4px 5px;
+  border-radius: 6px;
+  cursor: pointer;
+   transition: transform 0.3s ease, background 0.3s ease;
+}
+
+/* ✅ Search Suggestions Styling */
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #ebebeb;
+  max-height: 200px;
+  overflow-y: auto;
+  width: 100%;
+  z-index: 1000;
+  margin-top: 5px;
+  border-radius: 5px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15);
+}
+.suggestion-item {
+  padding: 8px;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  background-color: #cbcaca;
+}
+
+
+/* ✅ Modal styling */
+.anime-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.75);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  max-width: 350px;
+  text-align: center;
+  position: relative;
+  animation: popIn 0.3s ease-in-out;
+}
+
+.modal-content img {
+    padding: 15px;
+  width: 100%;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.modal-content h3 {
+    padding: 0px;
+  margin: 0;
+}
+
+.close {
+  position: absolute;
+  top:12px;
+  right:5px;
+  font-size: 45px;
+  cursor: pointer;
+  color:black;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+/*new*/
+
+#animeModal {
+  transition: opacity 0.3s ease;
+  opacity: 1;
+}
+#animeModal.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Modal Buttons */
+#modalButtons button {
+  background-color: #4B8CC8;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  margin: 8px 6px 0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#modalButtons button:hover {
+  background-color: #3a76b0;
+  transform: scale(1.05);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+.modal-actions .fav-icon {
+  cursor: pointer;
+  font-size: 20px;
+}
+
+
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+
+.modal-actions .fav-icon {
+  cursor: pointer;
+  font-size: 20px;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+/* Hover effect */
+.modal-actions .fav-icon:hover {
+  transform: scale(1.3);
+  color: #ff4d4d; /* Light red shade on hover */
+}
+
+/* Optional: Add subtle glow on hover */
+.modal-actions .fav-icon:hover i {
+  text-shadow: 0 0 5px rgba(255, 77, 77, 0.7);
+}
+
+
+
+/* 🚀 Watchlist Toggle Button (Floating Bottom Right) */
+.nav-watchlist-btn {
+  background: transparent;
+  border: none;
+  color: #4B8CC8;
+  font-size: 1.2rem;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+#toggleWatchlist:hover {
+  background: #4B8CC8;
+  transform: scale(1.05);
+}
+
+/* 📋 Watchlist Panel (Slide from right) */
+#watchlistPanel {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 350px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -3px 0 8px rgba(0, 0, 0, 0.1);
+  transition: right 0.4s ease-in-out;
+  z-index: 999;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+#watchlistPanel.open {
+  right: 0;
+}
+
+.watchlist-panel .ww {
+margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between; /* pushes items to ends */
+  align-items: center;
+  background-color: #4B8CC8;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Left text style */
+.watchlist-panel .ww h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Right 'X' button style */
+#closeWatchlist {
+  font-size: 24px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#closeWatchlist:hover {
+  transform: scale(1.2);
+}
+
+
+#closeWatchlist:hover {
+  transform: scale(1.1);
+}
+
+/* 📜 Watchlist Content */
+#watchlistContent {
+  overflow-y: auto;
+  flex: 1;
+  margin-top: auto;
+}
+
+/* 📌 Watchlist Items */
+.watchlist-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+.watchlist-item img {
+  width: 50px;
+  height: 70px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.watchlist-item span {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* ❌ Remove Button */
+.remove-btn {
+  background-color: #4B8CC8;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.remove-btn:hover {
+  background-color: #3a6fa3;
+  transform: scale(1.05);
+}
+
+
+
+
+/* 📊 Stats Section */
+/* #stats {
+   background: linear-gradient(145deg, #fefefe, #e0edfb);
+} */
+/* ✨ STATS SECTION CLEAN CSS */
+
+/* Container */
+.stats-section {
+  padding: 3rem 2rem;
+  background-color:#f3f9ff;
+}
+
+.stats-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+  font-size: 2rem;
+}
+
+/* Stats Layout */
+.stats-grid {
+    display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem; /* More gap between trays */
+  flex-wrap: wrap;
+}
+
+/* Left Stats Tray */
+.stats-tray {
+ /*  background: linear-gradient(145deg, #fefefe, #e0edfb) !important; */
+ background-color: #fefefe;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 10px  rgba(0, 0, 0, 0.1);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+   flex: 1.2;
+  min-width: 0;
+}
+
+/* Stat Cards */
+.stat-card {
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  box-shadow: 0 8px 8px rgba(75, 140, 200, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.5s ease;
+}
+
+.stat-card.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stat-card:hover {
+  animation: glow 0.8s ease-in-out alternate;
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px rgba(75, 140, 200, 0.2);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(75, 140, 200, 0.4);
+  }
+}
+
+.stat-card .icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+  color: #4B8CC8;
+}
+
+.stat-card .label {
+  font-size: 15px;
+  font-weight: bold;
+  color: #334155;
+}
+
+.stat-card .count {
+  font-size: 24px;
+  font-weight: bold;
+  color: #0f172a;
+  margin-top: 6px;
+}
+
+/* Right Side Charts */
+.chart-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1.3;
+  
+}
+
+.chart-box canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.chart-box {
+  background-color: #fefefe;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.5s ease;
+}
+
+.chart-box.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chart-row:first-child .chart-box {
+  height: 320px;
+}
+
+.chart-row:last-child .chart-box {
+  height: 240px;
+}
+
+.chart-box h3 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.chart-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Genre & Active Day Badges */
+.genre-badge,
+.active-day {
+  background-color: #4B8CC8;
+  color: white;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+
+.genrebadge,
+.activebadge {
+  font-size: 60px;
+  margin-bottom: 12px;
+  color: #36699A;
+}
+
+/* FadeIn Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stats-section.fade-in-up {
+  animation: fadeInUp 1s ease forwards;
+}
+
+
+/* 🌌 About Section */
+.about {
+  min-height: 95vh;
+  padding: 4rem 2rem;
+  background:linear-gradient(to right, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.2)),
+   url('../Images/new1.png') ;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.about-subtitle {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.about-header {
+  margin-bottom: 2rem;
+  max-width: 1200px;
+
+  /* initial animation state */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.about-header.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about h2 {
+  font-size: 3rem;
+  margin-bottom: 0.4rem;
+  text-shadow: 0 5px 5px rgba(0, 0, 0, 0.05);
+}
+
+.about-cards {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2rem;
+  justify-content: center;
+  max-width: 1400px;
+}
+
+
+.about-card {
+  flex: 1 1 250px;
+  background-color: #fefefe;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 300px;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  /* initial animation state */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.about-card.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-card i {
+  font-size: 2rem;
+  color: #4B8CC8;
+  margin-bottom: 1rem;
+}
+
+.about-card h3 {
+  color: #4B8CC8;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.about-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #444;
+}
+
+/* Alternate card colors */
+.about-card:nth-child(even) {
+  background-color: #4B8CC8;
+}
+.about-card:nth-child(even) h3,
+.about-card:nth-child(even) p,
+.about-card:nth-child(even) i {
+  color: #fff;
+}
+
+/* Hover Effects */
+.about-card:hover {
+  cursor: pointer;
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(75, 140, 200, 0.4);
+
+}
+
+/* Zigzag layout */
+.about-card.up {
+  margin-top: 0;
+}
+.about-card.down {
+  margin-top: 3rem;
+}
+
+/*Testimonals*/
+/* 💬 Testimonials Section */
+.testimonials-section {
+  background: #f3f9ff;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.testimonials-section h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #1e293b;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  border: 1px solid #4B8CC8;
+   position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.testimonial-card img {
+
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #4B8CC8;
+  background-color: #fff;
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover img {
+  transform: rotate(2deg) scale(1.05);
+}
+
+.testimonial-card h4 {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+  color: #334155;
+}
+
+.testimonial-card p {
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+/* Hover & Animate */
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1), 0 0 10px #4B8CC8;
+  border: 1px solid #4B8CC8;
+}
+.testimonial-card.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.testimonial-card.animate {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(20px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-60px) scale(1.3);
+    opacity: 0;
+  }
+}
+
+.emoji-bubble {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: floatUp 1s ease forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+
+/* 🔝 Scroll To Top Button */
+#scrollToTop {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  background-color: #4B8CC8;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  display: none; /* hidden by default */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#scrollToTop:hover {
+  background-color: #3a6fa3;
+  transform: translateY(-4px);
+}
+
+
+
+
+/* 🦶 Footer */
+footer {
+  padding: 1.5rem;
+  text-align: center;
+  background-color: var(--card-bg);
+  border-top: 0.5px solid var(--border-color);
+}
+footer p{
+  font-size:15px;
+  font-weight: bold;
+}
+
+
+
+.socials{
+  cursor: pointer;
+  gap:1rem;
+  margin-top:10px;
+  margin-bottom: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.socials .insta,
+.socials .twitter,
+.socials .git {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+
+.socials .insta:hover,
+.socials .twitter:hover,
+.socials .git:hover{
+  color: #4B8CC8;
+  transform: scale(1.2);
+
+}
+
+/* 🧠 Auth Modal Styling */
+.auth-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-container {
+  background: #fff;
+  padding: 2rem;
+  width: 300px;
+  border-radius: 10px;
+  text-align: center;
+  position: relative;
+}
+
+.auth-container h2 {
+  margin-bottom: 1rem;
+  color: #4B8CC8;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.auth-container button {
+  width: 100%;
+  padding: 10px;
+  background: #4B8CC8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.auth-container button:hover {
+  background: #3a7bb8;
+  transform: scale(1.03);
+}
+
+.auth-switch-text {
+  margin-top: 1rem;
+  font-size: 14px;
+}
+
+.auth-switch-text span {
+  color: #4B8CC8;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.close-auth {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#switchToSignup {
+  margin-top: 1rem;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+  text-align: center;
+}
+
+
+
+/* toast */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #4B8CC8;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 9999;
+}
+.toast.show {
+  opacity: 1;
+  bottom: 50px;
+}
+
+
+/* -------------------- Tablets (768px to 1024px) -------------------- */
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+    /* Navbar Adjustments */
+    .navbar {
+        padding: 10px 20px;
+        height: auto; /* Allow height to adjust */
+        flex-wrap: wrap; /* Ensure items wrap */
+        justify-content: center;
+        align-items: center; /* Center items on this size */
+        gap: 20px;
+    }
+
+    .logo h1 {
+        font-size: 28px; /* Slightly smaller logo text */
+    }
+
+    .nav-links{
+      margin-right: 170px;
+      gap:20px;
+
+    }
+
+    .hero-carousel-pure {
+    margin-top: -100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .carousel-arrows {
+    position: static !important; /* Remove absolute */
+    transform: none !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-direction: row; /* Keep in row */
+  }
+
+  .dot-pagination-pure {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .arrow {
+    font-size: 22px;
+  }
+    /* Keep all nav elements visible for tablets, but adjust layout */
+   
+    .search-container-nav {
+        width: 100%;
+        justify-content: center; /* Center search elements */
+        margin-left: 0; /* Remove fixed margin */
+    }
+
+    .search-container-nav input[type="text"] {
+        width: 70%; /* Make search input narrower */
+        margin-left: 0; /* Remove fixed margin */
+    }
+
+    .search-container-nav button {
+        margin-left: 10px; /* Adjust button margin */
+    }
+
+    .nav-links ul {
+        flex-wrap: wrap; /* Allow nav links to wrap */
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .profile-dropdown, .container {
+        align-self: center; /* Center these in the flex column */
+    }
+
+    /* Hero Section */
+    .hero {
+        flex-direction: column; /* Stack text and image */
+        padding: 2rem 1.5rem;
+        height: auto; /* Adjust height dynamically */
+        text-align: center;
+        /* To push heading to the top, adjust padding or min-height */
+        min-height: 400px; /* Example: set a smaller min-height */
+        padding-top: 1.5rem; /* Reduce top padding */
+    }
+
+    .hero-text {
+        max-width: 90% !important; /* Take full width */
+    }
+
+    .hero-text h2 {
+        font-size:40px !important; /* Smaller font for tablets */
+    }
+    .hero-text p{
+      font-size: 13px !important;
+    }
+
+    /* Hero Section Rotating Cards */
+    .hero-carousel-wrapper {
+        width: 100%; /* Occupy full width */
+        padding: 1rem 0; /* Adjust padding for cards */
+    }
+
+   .card-pure{
+    margin-top: 0;
+    width:250px !important;
+    height: 270px !important;
+   }
+
+   
+    /* Anime Carousel (JS poster section) */
+    .anime-carousel-wrapper {
+        padding: 0.5rem;
+    }
+
+    .anime-carousel {
+        justify-content: flex-start; /* Keep cards aligned to start for horizontal scroll */
+        flex-wrap: nowrap; /* Do not wrap cards */
+    }
+
+    .anime-card {
+        flex-shrink: 0; /* Prevent cards from shrinking */
+        width: 200px; /* Maintain card width */
+        margin-right: 1rem; /* Add spacing between cards */
+    }
+
+    /* Stats Section */
+    .stats-grid {
+        flex-direction: column; /* Stack stat trays vertically */
+        align-items: center; /* Center them */
+        gap: 1.5rem;
+    }
+
+    .stats-tray {
+        grid-template-columns: repeat(2, 1fr); /* Keep 2 columns for stats */
+        gap: 1rem;
+        padding: 1.5rem;
+        width: 90%; /* Adjust width for tablets */
+        max-width: 600px; /* Constrain max width */
+    }
+
+    .chart-tray {
+        width: 90%; /* Adjust width for tablets */
+        max-width: 600px; /* Constrain max width */
+        flex-direction: column; /* Ensure charts stack */
+    }
+
+    .chart-row {
+        flex-direction: column; /* Stack individual charts if in a row */
+        gap: 1rem;
+    }
+
+    .chart-box {
+        height: auto !important; /* Allow chart box height to adjust */
+        padding: 1.5rem 1rem;
+    }
+
+    /* About Section */
+    .about {
+        padding: 3rem 1.5rem;
+        min-height: auto;
+    }
+
+    .about h2 {
+        font-size: 2.5rem;
+    }
+
+    .about-cards {
+        flex-direction: row; /* Keep in a row, but allow wrapping */
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+
+    .about-card {
+        flex: 1 1 calc(50% - 1.5rem); /* Two cards per row on tablets */
+        max-width: unset;
+        height: auto;
+        margin-top: 0 !important;
+        padding: 1.5rem;
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    #watchlistPanel {
+        width: 300px;
+    }
+
+    #scrollToTop {
+        bottom: 1.5rem;
+        right: 1.5rem;
+    }
+}
+
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 9999;
+}
+#themeToggleMobile {
+  display: none;
+}
+
+/* -------------------- Mobile Phones (≤767px) -------------------------------------------------------*/
+@media only screen and (max-width: 767px) {
+  body {
+    font-size: 14px;
+    overflow-x: hidden;
+  }
+
+  .navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 0;
+    position: relative;
+    gap: 10px;
+    height: auto;
+  }
+
+  /* 🍔 Hamburger */
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+    position: absolute;
+    top: 20px;
+    left: 15px;
+  }
+
+body.dark .hamburger span{
+  background-color: #fefefe;
+}
+
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-color);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* 📱 Sidebar */
+  .mobile-sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    height: 100%;
+    width: 250px;
+    background: var(--bg-color);
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+    transition: left 0.3s ease;
+    z-index: 1000;
+    padding: 30px 20px;
+  }
+
+  
+  body.dark .mobile-sidebar{
+    background:#0f172a;
+  }
+  .mobile-sidebar.open {
+    left: 0;
+  }
+
+  .mobile-sidebar ul {
+    list-style: none;
+    padding: 0;
+    padding-top: 50px; /* PUSH DOWN NAV ELEMENTS FOR X BUTTON */
+  }
+
+  .mobile-sidebar li {
+    padding: 12px 0;
+    font-size: 18px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+  }
+  
+  /* Remove underline from mobile links */
+  .mobile-sidebar a.mobile-link {
+    text-decoration: none; /* REMOVE UNDERLINE */
+    color: inherit; /* Inherit color from parent li */
+    display: block; /* Make the whole li clickable via the link */
+  }
+
+
+  /* 🌗 Theme Toggle (Mobile) - Styles for when it's INSIDE the sidebar */
+  #themeToggleMobile {
+    display: flex; /* Ensure it's displayed */
+    align-items: center;
+    justify-content: start; /* Space between sun/moon icon and text */
+    gap: 10px;
+    padding: 12px 0; /* Match li padding */
+    font-size: 18px; /* Match li font size */
+    border-bottom: 1px solid var(--border-color); /* Add border like other list items */
+    margin-top: 0px; /* Add a little space after Login/Signup */
+    cursor: pointer;
+    /* REMOVE absolute positioning from here */
+    position: static;
+    width: auto;
+  }
+
+  /* 🌞 Light theme - mobile sidebar theme toggle text color */
+body:not(.dark) #themeToggleMobile .sun-logo,
+body:not(.dark) #themeToggleMobile .moon-logo {
+  color: #0f172a !important; /* Dark blue text for visibility in light mode */
+}
+
+/* 🌚 Dark theme - already using white, but you can explicitly set */
+body.dark #themeToggleMobile .sun-logo,
+body.dark #themeToggleMobile .moon-logo {
+  color: #fefefe;
+}
+  /* Specific styles for the sun/moon icons within the sidebar theme toggle */
+  #themeToggleMobile .sun-logo,
+  #themeToggleMobile .moon-logo {
+    font-size: 18px; /* Adjust as needed */
+    display: flex; /* To align icon and text */
+    align-items: center;
+    gap: 8px; 
+  }
+
+  
+  /* Hide the theme toggle from the main navbar in mobile view */
+  .navbar .theme-toggle-nav {
+    display: none;
+  }
+
+
+  /* 🔍 Search */
+  .search-container-nav {
+    display: flex;
+    width: 90%;
+    gap: 8px;
+    margin-top: 10px;
+    justify-content: center;
+  }
+
+  .search-container-nav input[type="text"] {
+    margin-left: 15px;
+    flex-grow: 1;
+    padding: 0.7rem;
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 5px;
+    font-size: 1rem;
+  }
+
+  .search-container-nav button {
+    padding: 0.7rem 1.2rem;
+    background-color: var(--primary-color,#4B8CC8);
+    color: var(--button-text-color, white);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  /* 👤 Profile Dropdown */
+  .profile-dropdown .profile-menu {
+    display: flex;
+    flex-direction: column;
+    padding-left: 20px;
+    border-bottom: 1px solid var(--border-color-light, #eee);
+  }
+
+  .profile-dropdown .profile-item {
+    padding: 10px 0;
+    cursor: pointer;
+    color: var(--text-color, #333);
+    width: 100%;
+  }
+
+  .profile-dropdown i {
+    margin-right: 10px;
+  }
+
+  /* Hide default nav links */
+  .navbar .nav-links ul {
+    display: none;
+  }
+
+  /* Logo and Theme Toggle in Logo Row */
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    width: 100%;
+  }
+
+  .logo img {
+    height: 40px;
+    width: auto;
+    margin-right: 8px;
+  }
+
+  .logo h1 {
+    font-size: 28px;
+    margin: 0;
+  }
+
+  /* Ensure the theme toggle is only shown when it's inside the sidebar and not outside */
+  /* This rule explicitly hides the old navbar theme toggle if it somehow persists */
+  .theme-toggle-nav { /* This class was for the navbar theme toggle */
+    display: none !important;
+  }
+
+  .sun-logo, .moon-logo {
+    /* These styles apply to the sun/moon logos wherever they are */
+    display: inline-block;
+  }
+
+  /* Overlay */
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+    /* Existing Navbar and other mobile styles... */
+    /* ... (your existing styles for hamburger, navbar, body, etc. go here) ... */
+
+    /* Hero Section Adjustments */
+    .hero {
+        flex-direction: column; /* Stack children vertically */
+        justify-content: flex-start; /* Start content from the top */
+        align-items: center; /* Center items horizontally */
+        padding: 2rem 1rem; /* Adjust padding for mobile */
+        height: auto; /* Allow height to adjust to content */
+        min-height: 600px; /* Give some minimum height if content is short */
+        text-align: center; /* Center align text */
+        background-image: linear-gradient(to top, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4)), url('../Images/new4.png'); /* Adjusted gradient for top-down flow */
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero-text {
+
+        flex: none; /* Remove flex sizing */
+        width: 300px !important; /* Allow it to take full width */
+        margin-bottom: 10px; /* A
+        dd space below text for carousel */
+    }
+
+    .hero-text h2 {
+
+        font-size: 30px !important; /* Adjusted for better readability on small screens */
+        line-height: 1.2;
+    }
+
+    .hero-text p {
+        font-size: 15px; /* Slightly larger for readability */
+
+    }
+
+    .cta-button {
+        padding: 0.7rem 1.5rem; /* Adjust padding for better tap target */
+        font-size: 10px !important; /* Keep font size readable */
+    }
+
+    .hero-carousel-pure {
+        flex: none; /* Remove flex sizing */
+        max-width: 100%; /* Allow it to take full width */
+        height: 300px; /* Adjust height for mobile carousel visibility */
+        bottom: 0px; /* Space from the CTA button */
+        position: relative; /* Ensure children are positioned relative to this */
+    }
+
+    .carousel-container-pure {
+        width: 100%;
+        height: 100%;
+        perspective: 900px; /* Adjust perspective for smaller screens */
+    }
+
+    /* Adjust card size for mobile */
+    .card-pure {
+        width: 180px !important; /* Make cards a bit wider for visibility */
+        height: 270px !important; /* Adjust height accordingly */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .hero-carousel-pure {
+    position: relative;
+    height: 300px; /* Keep this as your original card height */
+}
+
+.carousel-arrows {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    position: absolute;
+    top:260px;
+    bottom: 0; /* Place below the cards */
+    left: 0;
+    padding: 0.5rem 0;
+    background: rgba(255, 255, 255, 0.7); /* Optional: slight background */
+}
+
+.dot-pagination-pure {
+    display: flex;
+    justify-content: center;
+    gap: 0.1rem; /* Space between dots */
+    margin:0; /* Space from arrows */
+}
+
+.dot-pagination-pure button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ccc;
+    border: none;
+    cursor: pointer;
+}
+
+.arrow {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin: 0 0.5rem; /* Space around arrows */
+}
+ .anime-carousel-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 0.5rem;
+  }
+
+  .anime-carousel {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    animation: none !important; /* Prevent scroll-left animation */
+  }
+
+  .anime-card {
+    flex: 0 0 auto;
+    width: 200px;
+    margin-right: 1rem;
+  }
+  
+
+    /* Modals */
+    .modal-content {
+        max-width: 95%;
+        padding: 0.6rem;
+    }
+    .close {
+        font-size: 30px;
+        top: 5px;
+        right: 5px;
+    }
+
+    /* Watchlist Panel */
+    #watchlistPanel {
+        width: 250px; /* Even narrower for smaller phones */
+        padding: 0.6rem;
+    }
+    .watchlist-panel .ww h3 {
+        font-size: 15px;
+    }
+    #closeWatchlist {
+        font-size: 18px;
+    }
+    .watchlist-item span {
+        font-size: 12px;
+    }
+    .remove-btn {
+        padding: 4px 7px;
+        font-size: 10px;
+    }
+
+    /* Stats Section */
+    .stats-section {
+        padding: 1.5rem 0.8rem;
+    }
+
+    .stats-section h2 {
+        font-size: 1.6rem;
+    }
+
+    .stats-grid {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .stats-tray {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+        padding: 1rem;
+        width: 98%;
+    }
+
+    .stat-card {
+        padding: 0.8rem 0.6rem;
+    }
+
+    .stat-card .icon {
+        font-size: 22px;
+    }
+
+    .stat-card .label {
+        font-size: 12px;
+    }
+
+    .stat-card .count {
+        font-size: 18px;
+    }
+
+    .chart-row {
+    flex-direction: column !important;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .chart-box {
+    width: 90% !important;
+  }
+
+    .chart-tray {
+        width: 98%;
+        gap: 0.8rem;
+    }
+
+    .chart-box h3 {
+        font-size: 0.8rem;
+    }
+
+    /* About Section */
+    .about {
+        padding: 1.5rem 0.8rem;
+    }
+
+    .about h2 {
+        font-size: 30px;
+    }
+    .about p{
+      font-size: 14px;
+    }
+
+    .about-cards {
+
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .about-card.up{
+      margin-left: 10px !important;
+      height:80px;
+        width: 300px;
+        padding: 1.2rem;
+         max-height: 200px;
+    }
+    
+    .about-card.down{
+      margin-top: 5px;
+      margin-left: 10px;
+      max-height: 200px;
+        width: 300px;
+        padding: 1.2rem;
+    }
+
+    .about-card i {
+        font-size: 1.9rem;
+    }
+    .about-card h3 {
+        font-size: 1.2rem;;
+    }
+    .about-card p {
+        font-size: 0.85rem;
+    }
+
+    /* Testimonials */
+    .testimonials-section {
+        padding: 1.5rem 0.8rem;
+    }
+
+    .testimonials-section h2 {
+        font-size: 1.6rem;
+    }
+
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .testimonial-card {
+        padding: 1rem;
+    }
+
+    /* Scroll to Top */
+    #scrollToTop {
+        bottom: 0.8rem;
+        right: 0.8rem;
+        width: 38px;
+        height: 38px;
+        font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+        padding: 0.8rem;
+    }
+
+    footer p {
+        font-size: 12px;
+    }
+
+    .socials {
+        font-size: 18px;
+        gap: 0.6rem;
+    }
+
+    /* Auth Modal */
+    .auth-container {
+        width: 65%;
+        padding: 1.2rem;
+    }
+    .auth-container h2 {
+        font-size: 1.4rem;
+    }
+    .auth-container input, .auth-container button {
+        padding: 6px;
+    }
+    .auth-switch-text {
+        font-size: 12px;
+    }
+
+    /* Toast */
+    .toast {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+}
